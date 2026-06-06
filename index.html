@@ -32,6 +32,12 @@ header h1{
     margin-bottom:20px;
 }
 
+header .author{
+    margin-bottom:15px;
+    font-size:1rem;
+    color:#cbd5e1;
+}
+
 header p{
     max-width:900px;
     margin:auto;
@@ -124,6 +130,54 @@ section h3{
     border-radius:12px;
 }
 
+.mini-card img{
+    width:100%;
+    height:auto;
+    border-radius:10px;
+    display:block;
+    cursor:zoom-in;
+}
+
+.zoom-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(15,23,42,0.92);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:2000;
+    padding:20px;
+}
+
+.zoom-overlay.active{
+    display:flex;
+}
+
+.zoom-overlay img{
+    max-width:95%;
+    max-height:95%;
+    border-radius:14px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.45);
+}
+
+.zoom-overlay .close-button{
+    position:absolute;
+    top:18px;
+    right:20px;
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.3);
+    color:#f8fafc;
+    padding:10px 14px;
+    border-radius:999px;
+    cursor:pointer;
+    font-size:0.95rem;
+    transition:0.2s;
+}
+
+.zoom-overlay .close-button:hover{
+    background:rgba(255,255,255,0.2);
+}
+
 footer{
     background:#0f172a;
     color:white;
@@ -146,6 +200,7 @@ footer{
 
 <header>
     <h1>Finanzas para Profesionales No Financieros</h1>
+    <p class="author">Autor: Emelelis Maria Acuña</p>
     <p>
         Página web de evidencias organizada por módulos del 1 al 4.
         Se presentan los conceptos principales, fórmulas financieras y métodos de valoración estudiados durante el curso.
@@ -158,6 +213,7 @@ footer{
         <li><a href="#modulo2">Módulo 2</a></li>
         <li><a href="#modulo3">Módulo 3</a></li>
         <li><a href="#modulo4">Módulo 4</a></li>
+        <li><a href="#pruebas">Pruebas</a></li>
     </ul>
 </nav>
 
@@ -348,6 +404,45 @@ footer{
     </div>
 </section>
 
+<section id="pruebas">
+    <h2>Módulo Pruebas</h2>
+
+    <p>
+        Esta sección contiene enlaces directos a las imágenes disponibles para visualizarlas en tamaño completo.
+    </p>
+
+    <div class="grid">
+        <div class="mini-card">
+            <img src="1.jpg" alt="Imagen prueba 1">
+            <p><a href="1.jpg" target="_blank">Abrir imagen 1</a></p>
+        </div>
+        <div class="mini-card">
+            <img src="2.png" alt="Imagen prueba 2">
+            <p><a href="2.png" target="_blank">Abrir imagen 2</a></p>
+        </div>
+        <div class="mini-card">
+            <img src="3.png" alt="Imagen prueba 3">
+            <p><a href="3.png" target="_blank">Abrir imagen 3</a></p>
+        </div>
+        <div class="mini-card">
+            <img src="4.png" alt="Imagen prueba 4">
+            <p><a href="4.png" target="_blank">Abrir imagen 4</a></p>
+        </div>
+        <div class="mini-card">
+            <img src="5.png" alt="Imagen prueba 5">
+            <p><a href="5.png" target="_blank">Abrir imagen 5</a></p>
+        </div>
+        <div class="mini-card">
+            <img src="6.png" alt="Imagen prueba 6">
+            <p><a href="6.png" target="_blank">Abrir imagen 6</a></p>
+        </div>
+        <div class="mini-card">
+            <img src="7.png" alt="Imagen prueba 7">
+            <p><a href="7.png" target="_blank">Abrir imagen 7</a></p>
+        </div>
+    </div>
+</section>
+
 <section>
     <h2>Conclusión General</h2>
 
@@ -362,9 +457,43 @@ footer{
 
 </div>
 
+<div class="zoom-overlay" id="zoomOverlay" role="dialog" aria-modal="true">
+    <button class="close-button" id="zoomClose">Cerrar</button>
+    <img src="" alt="Imagen ampliada">
+</div>
+
 <footer>
     <p>Proyecto Académico - Finanzas para Profesionales No Financieros</p>
+    <p>Autor: Emelelis Maria Acuña</p>
 </footer>
 
+<script>
+    const overlay = document.getElementById('zoomOverlay');
+    const overlayImage = overlay.querySelector('img');
+    const overlayClose = document.getElementById('zoomClose');
+
+    document.querySelectorAll('.mini-card img').forEach(img => {
+        img.addEventListener('click', () => {
+            overlayImage.src = img.src;
+            overlay.classList.add('active');
+        });
+    });
+
+    overlay.addEventListener('click', event => {
+        if (event.target === overlay) {
+            overlay.classList.remove('active');
+        }
+    });
+
+    overlayClose.addEventListener('click', () => {
+        overlay.classList.remove('active');
+    });
+
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+            overlay.classList.remove('active');
+        }
+    });
+</script>
 </body>
 </html>
